@@ -2,7 +2,7 @@
 # `pnpm add <pkg>` adds it to the catalog (catalogMode: strict).
 #
 # `vite` is overridden to Vite+'s core for the WHOLE tree, Astro included (single Vite).
-# CAVEAT: the override silences version-range mismatches; `vp run check` runs
+# CAVEAT: the override silences version-range mismatches; `pnpm vp run check` runs
 # scripts/check-vite-override.ts to catch them. See AGENTS.md "Vite override".
 catalogMode: strict
 cleanupUnusedCatalogs: true

@@ -12,7 +12,7 @@
  * (`bundledVersions.vite` in its `package.json`). Exits 1 on a mismatch, with the fix
  * options and a pointer to the docs.
  *
- * Run with `vpx scripts/check-vite-override.ts`. It is also part of `vp run check`.
+ * Run with `pnpm vpx scripts/check-vite-override.ts`. It is also part of `pnpm vp run check`.
  *
  * @see AGENTS.md ("Vite override")
  *
@@ -48,10 +48,11 @@ function fail(problem: string[]): never {
 			...problem,
 			'',
 			'Fix (pick one):',
-			'  1. Upgrade Vite+ to a release whose core bundles a matching Vite:',
-			'       vp upgrade && vp migrate && vp run check',
+			'  1. Upgrade Vite+ to a release whose core bundles a matching Vite: bump `vite-plus` and the',
+			'     `vite` core alias together in the pnpm-workspace.yaml catalog, then run:',
+			'       pnpm install && pnpm vp run check',
 			'  2. Revert the override until one ships: delete the `vite:` catalog entry and the',
-			'     `overrides:` block from pnpm-workspace.yaml, then run `vp install`.',
+			'     `overrides:` block from pnpm-workspace.yaml, then run `pnpm install`.',
 			'',
 			`Details: ${DOCS}`,
 		].join('\n'),
