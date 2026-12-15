@@ -8,7 +8,8 @@
 		"build": "astro build",
 		"preview": "astro preview",
 		"check": "astro sync && vpx scripts/check-vite-override.ts && vp check && astro check",
-		"deploy": "astro build && cf deploy --prebuilt",
+		"check:fix": "astro sync && vpx scripts/check-vite-override.ts && vp check --fix && astro check",
+		"deploy:prod": "astro build && cf deploy --prebuilt",
 		"deploy:dry": "astro build && cf deploy --prebuilt --dry-run",
 		"prepare": "vp config",
 		"astro": "astro"
