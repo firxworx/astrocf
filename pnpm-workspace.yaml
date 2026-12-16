@@ -23,6 +23,7 @@ catalog:
     vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
     # stays on the engines.node floor major (22); bump together
     '@types/node': ^22.20.8
+    '@playwright/test': ^1.66.0
 overrides:
   vite@*: 'catalog:'
 allowBuilds:

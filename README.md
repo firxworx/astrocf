@@ -30,7 +30,10 @@ pnpm check       # vite override guard, format, lint, .ts + .astro type checks
 pnpm check:fix   # same, applying format and lint fixes
 pnpm build       # → .cloudflare/output/v1
 pnpm preview     # serve the build in workerd
+pnpm test:e2e    # build, then run Playwright smoke tests against it
 ```
+
+The tests need a browser, installed once per machine: `pnpm exec playwright install chromium`.
 
 ## Deploy
 
