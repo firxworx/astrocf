@@ -1,6 +1,11 @@
 # AGENTS
 
-Astro 7 on Cloudflare Workers: `@astrojs/cloudflare` v15, Vite+ (`vp`) for format, lint, type check and git hooks, and the `cf` CLI for deploys.
+Astro 7 on Cloudflare Workers:
+
+- `@astrojs/cloudflare` v15
+- Vite+ (`vp`) for format, lint, type check, and git hooks
+- `cf` CLI for deploys
+- Playwright for smoke tests and screenshots
 
 ## Commands
 
@@ -17,7 +22,7 @@ pnpm test:e2e                 # build, then Playwright smoke tests (e2e/) agains
 pnpm deploy:dry               # build + cf deploy --dry-run (uploads nothing)
 ```
 
-`pnpm test:e2e` and screenshots need Playwright's Chromium. Install it once per machine, and again after a Playwright upgrade: `pnpm exec playwright install chromium`.
+`pnpm test:e2e` and screenshots require Playwright's Chromium. Install it once per machine, and again after a Playwright upgrade: `pnpm exec playwright install chromium`.
 
 The pre-commit hook runs `vp staged` (`vp check --fix` on staged files).
 
@@ -64,3 +69,4 @@ pnpm exec playwright screenshot --full-page --viewport-size=1440,900 http://loca
 - Astro: https://docs.astro.build; adapter: https://docs.astro.build/en/guides/integrations-guide/cloudflare/
 - `cf`: https://developers.cloudflare.com/cf/, or `pnpm exec cf docs search "<question>"` and `pnpm exec cf cli search "<task>"`. Keep queries anonymous (no names or IDs).
 - Vite+: `node_modules/vite-plus/docs` or https://viteplus.dev/guide/
+- Playwright: https://playwright.dev/docs/intro
