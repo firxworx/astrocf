@@ -8,22 +8,20 @@ catalog:
   mode: strict
   unused: prune
   entries:
-    astro: ^7.5.1
+    astro: ^7.5.2
     '@astrojs/check': ^0.9.12
     '@astrojs/cloudflare': ^15.0.0
-    # feeds oxfmt's peer (^0.5 in vite-plus 1.10); astro brings its own ^0.6
-    '@astrojs/compiler-rs': ^0.5.3
     '@types/semver': ^7.8.0
-    cf: ^1.1.0
+    cf: ^1.2.0
     semver: ^7.8.6
-    # @astrojs/check peers on typescript ^5 || ^6 (not 7 yet)
+    # held on 6: `astro check` does not run on 7 (see README "Dependency Decisions")
     typescript: ^6.0.3
     # exact: vite-plus and the vite core alias must be the same release pair
-    vite-plus: 1.10.0
-    vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
-    # stays on the engines.node floor major (22); bump together
-    '@types/node': ^22.20.8
-    '@playwright/test': ^1.66.0
+    vite-plus: 1.11.1
+    vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
+    # stays on the engines.node floor major (26); bump together
+    '@types/node': ^26.6.12
+    '@playwright/test': ^1.66.1
 overrides:
   vite@*: 'catalog:'
 allowBuilds:

@@ -22,7 +22,7 @@ pnpm test:e2e                 # build, then Playwright smoke tests (e2e/) agains
 pnpm deploy:dry               # build + cf deploy --dry-run (uploads nothing)
 ```
 
-`pnpm test:e2e` and screenshots require Playwright's Chromium. Install it once per machine, and again after a Playwright upgrade: `pnpm exec playwright install chromium`.
+`pnpm test:e2e` and screenshots require Playwright's Chromium (installed once per machine, and again after a Playwright upgrade): `pnpm exec playwright install chromium`.
 
 The pre-commit hook runs `vp staged` (`vp check --fix` on staged files).
 

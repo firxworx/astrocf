@@ -25,8 +25,7 @@ export default defineConfig({
 		useTabs: true,
 		singleQuote: true,
 		semi: false,
-		// formats .astro via prettier-plugin-astro (requires @astrojs/compiler-rs devDependency)
-		astro: true,
+		// .astro files are formatted natively; `astro: true` is only for Astro code blocks in .mdx (see README)
 		ignorePatterns,
 	},
 	lint: {
