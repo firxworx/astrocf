@@ -28,6 +28,7 @@ The pre-commit hook runs `vp staged` (`vp check --fix` on staged files).
 
 ## Rules
 
+- **Do not list or read `docs/_*` directories unless asked.** They hold the repo owner's private working notes (gitignored), which may be outdated or drafts.
 - **Never deploy** (`pnpm deploy:prod`, `cf deploy`) or tear down anything on Cloudflare. The repo owner deploys.
 - **Dependency versions live in the pnpm catalog** (`pnpm-workspace.yaml`); `package.json` only says `catalog:`. `pnpm add` writes the entry.
 - **Astro ignores `vite.config.ts`.** It only holds Vite+ tool config (`fmt`, `lint`, `staged`). Vite plugins and build options go in `astro.config.ts` under `vite:`.
@@ -52,21 +53,23 @@ pnpm exec playwright screenshot --full-page --viewport-size=1440,900 http://loca
 - Useful flags: `--viewport-size=390,844` (mobile width), `--color-scheme=dark`, `--wait-for-selector=<selector>`.
 - The dark pill at the bottom edge is Astro's dev toolbar, not the page. For a clean shot, capture the build instead: `pnpm build && pnpm astro preview --background`, then `pnpm astro preview stop`.
 
-## Vite override
+## Dependencies
 
-`pnpm-workspace.yaml` overrides `vite` with Vite+'s core (`@voidzero-dev/vite-plus-core`) across the whole tree, so there is one Vite. The override hides version-range mismatches. `scripts/check-vite-override.ts` (run as part of `pnpm check`) catches them: never remove it while the override exists, and never make a failure pass by editing the check.
+- `vite` is overridden with Vite+'s core across the whole tree. `vite-plus` and the `vite` alias are pinned as a pair: bump them together.
+- `scripts/check-vite-override.ts` (part of `pnpm check`) catches version mismatches the override hides. Never remove it while the override exists, or edit it to make a failure pass.
+- TypeScript (v6) and `@types/node` (v26) are held back on purpose. Don't bump their majors.
 
-- **Upgrading Vite+:** bump `vite-plus` and the `vite` core alias together. They are pinned exactly and must be the same release pair. Then run `pnpm install && pnpm check`.
-- **Reverting:** delete the `vite:` catalog entry and the `overrides:` block, then run `pnpm install`.
+Read [docs/dependencies.md](docs/dependencies.md) before adding, upgrading or removing a dependency, changing `pnpm-workspace.yaml`, adding MDX, or when the override check fails.
 
 ## Before finishing
 
 - `pnpm check` and `pnpm test:e2e` pass (`test:e2e` runs `pnpm build` first).
-- Update `README.md` (keep it short) and this file when tooling or workflow changes.
+- Update `README.md` (keep it short) and this file when tooling or workflow changes, and `docs/dependencies.md` when a dependency decision changes.
 
 ## Docs
 
-- Astro: https://docs.astro.build; adapter: https://docs.astro.build/en/guides/integrations-guide/cloudflare/
-- `cf`: https://developers.cloudflare.com/cf/, or `pnpm exec cf docs search "<question>"` and `pnpm exec cf cli search "<task>"`. Keep queries anonymous (no names or IDs).
-- Vite+: `node_modules/vite-plus/docs` or https://viteplus.dev/guide/
-- Playwright: https://playwright.dev/docs/intro
+Astro 7, its Cloudflare adapter, `cf` and Vite+ are recent and change quickly. Check the docs before relying on memory:
+
+- Vite+: `node_modules/vite-plus/docs` (matches the installed version)
+- `cf` and Cloudflare: `pnpm exec cf docs search "<question>"`, `pnpm exec cf cli search "<task>"`. Keep queries anonymous (no names or IDs).
+- Astro Cloudflare adapter: https://docs.astro.build/en/guides/integrations-guide/cloudflare/

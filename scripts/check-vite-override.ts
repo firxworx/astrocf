@@ -14,7 +14,7 @@
  *
  * Run with `pnpm vpx scripts/check-vite-override.ts`. It is also part of `pnpm check`.
  *
- * @see AGENTS.md ("Vite override")
+ * @see docs/dependencies.md ("Vite override")
  *
  * @module
  */
@@ -35,7 +35,7 @@ interface Manifest {
 const CORE = '@voidzero-dev/vite-plus-core'
 
 /** where the override, its caveat, and the upgrade/revert steps are documented */
-const DOCS = 'AGENTS.md#vite-override'
+const DOCS = 'docs/dependencies.md#vite-override'
 
 /**
  * Print the problem, the fix options, and where the docs are, then exit 1.

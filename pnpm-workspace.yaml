@@ -3,7 +3,7 @@
 #
 # `vite` is overridden to Vite+'s core for the WHOLE tree, Astro included (single Vite).
 # CAVEAT: the override silences version-range mismatches; `pnpm check` runs
-# scripts/check-vite-override.ts to catch them. See AGENTS.md "Vite override".
+# scripts/check-vite-override.ts to catch them. See docs/dependencies.md "Vite override".
 catalog:
   mode: strict
   unused: prune
@@ -14,7 +14,7 @@ catalog:
     '@types/semver': ^7.8.0
     cf: ^1.2.0
     semver: ^7.8.6
-    # held on 6: `astro check` does not run on 7 (see README "Dependency Decisions")
+    # held on 6: `astro check` does not run on 7 (see docs/dependencies.md "Version holds")
     typescript: ^6.0.3
     # exact: vite-plus and the vite core alias must be the same release pair
     vite-plus: 1.11.1

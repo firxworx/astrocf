@@ -8,7 +8,7 @@
  * Astro still runs on Vite+'s Vite: `pnpm-workspace.yaml` overrides `vite` with
  * `@voidzero-dev/vite-plus-core` for the whole dependency tree.
  *
- * @see AGENTS.md ("Vite override")
+ * @see docs/dependencies.md ("Vite override")
  *
  * @module
  */
@@ -25,7 +25,7 @@ export default defineConfig({
 		useTabs: true,
 		singleQuote: true,
 		semi: false,
-		// .astro files are formatted natively; `astro: true` is only for Astro code blocks in .mdx (see README)
+		// .astro files are formatted natively; `astro: true` is only for Astro code blocks in .mdx (see docs/dependencies.md)
 		ignorePatterns,
 	},
 	lint: {
